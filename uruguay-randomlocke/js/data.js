@@ -93,7 +93,7 @@ const SPECIES = [
  {id:21, name:'Tamborín', types:['Normal'], base:[50,55,45,50], evo:{to:22,lvl:24}, cat:'base',
   desc:'Un tamboril que cobró vida en una llamada de Barrio Sur. Marca el ritmo con sus palitos.'},
  {id:22, name:'Candombón', types:['Normal','Eléctrico'], base:[90,100,75,80], cat:'evo',
-  desc:'Chico, repique y piano en un solo cuerpo. Cuando toca, la cuerda entera vibra con electricidad.'},
+  desc:'Sueña con tocar junto al Chico, el Repique y el Piano legendarios. Cuando toca, la cuerda entera vibra con electricidad.'},
  {id:23, name:'Ñandusito', types:['Normal','Tierra'], base:[45,50,40,65], evo:{to:24,lvl:20}, cat:'base',
   desc:'Pichón de plumas desordenadas. Corre detrás de su papá, que es quien cuida los huevos.'},
  {id:24, name:'Ñandurrón', types:['Normal','Tierra'], base:[80,95,65,115], cat:'evo',
@@ -110,14 +110,20 @@ const SPECIES = [
   desc:'Grita "¡bien-te-veo!" desde los cables de UTE. Su pecho amarillo chisporrotea.'},
  {id:30, name:'Ballenafranca', types:['Agua'], base:[130,85,80,40], cat:'solo',
   desc:'Visita las costas de Maldonado y Rocha cada invierno. Su soplido forma un arco en forma de V.'},
- {id:31, name:'Solmayo', types:['Fuego','Volador'], base:[100,120,100,110], cat:'leyenda',
+ {id:31, name:'Solmayo', types:['Fuego','Volador'], base:[80,100,80,100], cat:'solo',
   desc:'El sol que asomó entre las nubes en mayo de 1810. Sus rayos rectos y ondulados guían a los orientales.'},
- {id:32, name:'Ombuzar', types:['Planta','Tierra'], base:[130,110,120,60], cat:'leyenda',
+ {id:32, name:'Ombuzar', types:['Planta','Tierra'], base:[110,90,105,45], cat:'solo',
   desc:'El ombú más antiguo de la pradera. No es un árbol: es una hierba gigante que da sombra a todo el país.'},
- {id:33, name:'Luzmala', types:['Fantasma','Fuego'], base:[85,115,85,125], cat:'leyenda',
+ {id:33, name:'Luzmala', types:['Fantasma','Fuego'], base:[70,100,70,110], cat:'solo',
   desc:'La luz que flota sobre los campos en noches cerradas. Quien la sigue, nunca vuelve por el mismo camino.'},
- {id:34, name:'Pamperón', types:['Volador','Eléctrico'], base:[95,120,90,115], cat:'leyenda',
+ {id:34, name:'Pamperón', types:['Volador','Eléctrico'], base:[80,100,75,100], cat:'solo',
   desc:'Encarnación del viento pampero. Llega del sudoeste, limpia el cielo y tira abajo lo que no esté bien atado.'},
+ {id:35, name:'Chico', types:['Eléctrico','Volador'], base:[80,105,80,135], cat:'leyenda',
+  desc:'El más chico y agudo de la cuerda. Marca el pulso sin parar nunca: si el Chico se detiene, el candombe se cae.'},
+ {id:36, name:'Repique', types:['Fuego','Normal'], base:[95,130,85,110], cat:'leyenda',
+  desc:'Improvisa, provoca y repica. Se templa junto al fuego antes de cada llamada, y su lonja queda ardiendo.'},
+ {id:37, name:'Piano', types:['Tierra','Fantasma'], base:[140,115,125,60], cat:'leyenda',
+  desc:'El tambor más grande y grave. Su toque retumba en los conventillos y trae la memoria de los que ya no están.'},
 ];
 const SP = Object.fromEntries(SPECIES.map(s=>[s.id,s]));
 // marcar preevoluciones
@@ -199,6 +205,16 @@ const ZONES = [
 ];
 const ZID = Object.fromEntries(ZONES.map((z,i)=>[z.id,{...z,idx:i}]));
 const MAIN_PATH = ZONES.filter(z=>z.kind!=='legend').map(z=>z.id);
+
+// Las Llamadas: los tres tambores legendarios aparecen en Montevideo
+const LLAMADAS = [
+ {id:'llam-chico', sp:35, name:'Barrio Sur · Isla de Flores', badges:3, lvl:30,
+  info:'Un domingo de noche se escucha un chico sonando solo por Isla de Flores. Nadie lo está tocando.'},
+ {id:'llam-repique', sp:36, name:'Palermo · Calle Ansina', badges:5, lvl:38,
+  info:'Alguien prendió un fueguito en la esquina para templar los tambores. Entre las llamas, un repique empieza a responder.'},
+ {id:'llam-piano', sp:37, name:'Cordón · Medio Mundo', badges:7, lvl:46,
+  info:'Donde estaba el conventillo Medio Mundo, el piso tiembla. Un piano grave llama a toda la cuerda.'},
+];
 
 const ELITE = [
  {name:'Payador Ruiz', type:'Volador', lvl:44, size:5, quote:'Si me ganás, te dedico una décima.'},

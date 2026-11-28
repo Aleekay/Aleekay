@@ -99,8 +99,8 @@ function renderTitle(){
   <section class="title">
     <div class="sun-wrap"><img src="${spriteURL(31)}" class="title-sun" alt=""></div>
     <h1>Bichos<br>Orientales</h1>
-    <p class="tag">Randomlocke Uruguay · 34 bichos · 8 medallas · 4 legendarios</p>
-    <div class="title-mons">${[3,5,1,7,9,28,33].map(i=>`<img src="${spriteURL(i)}" alt="">`).join('')}</div>
+    <p class="tag">Randomlocke Uruguay · ${SPECIES.length} bichos · 8 medallas · 3 tambores legendarios</p>
+    <div class="title-mons">${[3,5,1,7,35,36,37].map(i=>`<img src="${spriteURL(i)}" alt="">`).join('')}</div>
     <div class="row">
       ${sv&&sv.started&&!sv.over?`<button class="btn big" id="b-cont">Continuar (${esc(sv.player)}, ${sv.badges.length} medallas)</button>`:''}
       <button class="btn big ${sv&&sv.started&&!sv.over?'ghost':''}" id="b-new">Nueva partida</button>
@@ -208,7 +208,7 @@ function renderMap(){
     <div class="map-wrap panel">${mapSVG()}</div>
     <div class="side">
       <div class="panel zone">
-        <div class="zone-head"><span class="kind">${{city:'Ciudad',route:'Ruta',legend:'Santuario',league:'Liga'}[z.kind]}</span><h2>${esc(z.name)}</h2></div>
+        <div class="zone-head"><span class="kind">${{city:'Ciudad',route:'Ruta',legend:'Lugar mítico',league:'Liga'}[z.kind]}</span><h2>${esc(z.name)}</h2></div>
         <p class="muted">${esc(z.info)}</p>
         ${z.lvl?`<p class="small">Bichos salvajes: nivel ${z.lvl[0]}–${z.lvl[1]} · Tope de nivel: ${levelCap()}</p>`:''}
         <div class="actions" id="actions"></div>
@@ -247,6 +247,11 @@ function renderActions(z){
       A.push(act(has?`Gimnasio ✓ ${z.gym.badge}`:`Gimnasio: ${z.gym.leader} (${z.gym.type})`, ()=>gymBattle(z), has?'':'gym', has)); }
     A.push(act('Policlínica (curar)', ()=>heal()));
     A.push(act('Almacén', ()=>shop()));
+  }
+  if(z.id==='mvd'){
+    for(const L of LLAMADAS){ const e=S.encounters[L.id], ok=S.badges.length>=L.badges;
+      if(e) A.push(act(`Las Llamadas: ${L.name}`, ()=>{}, '', true, `${SP[L.sp].name} — ${e.result}`));
+      else A.push(act(ok?`Las Llamadas: seguir el toque en ${L.name}`:`Las Llamadas: ${L.name}`, ()=>llamadaEncounter(L), ok?'gym':'', !ok, ok?'':`Se escucha un tambor a lo lejos… (necesitás ${L.badges} medallas)`)); }
   }
   if(z.kind==='legend'){
     if(!enc) A.push(act('Acercarse…', ()=>legendEncounter(z),'gym'));
@@ -287,12 +292,13 @@ function renderTab(){
   } else if(TAB==='cementerio'){
     h=S.grave.length?`<p class="muted small">Que en paz descansen.</p>`+S.grave.map(m=>monRow(m)).join(''):'<p class="muted">Nadie en el cementerio… por ahora.</p>';
   } else if(TAB==='registro'){
-    const rows=ZONES.filter(z=>z.kind!=='league').map(z=>{ const e=S.encounters[z.id]; return `<tr><td>${esc(z.name)}</td><td>${e?`<img src="${spriteURL(e.sp)}" alt="" class="tiny"> ${SP[e.sp].name}`:'—'}</td><td>${e?esc(e.result):''}</td></tr>`; }).join('');
+    const rows=ZONES.filter(z=>z.kind!=='league').map(z=>{ const e=S.encounters[z.id]; return `<tr><td>${esc(z.name)}</td><td>${e?`<img src="${spriteURL(e.sp)}" alt="" class="tiny"> ${SP[e.sp].name}`:'—'}</td><td>${e?esc(e.result):''}</td></tr>`; }).join('')
+      + LLAMADAS.map(L=>{ const e=S.encounters[L.id]; return `<tr><td>Llamadas: ${esc(L.name)}</td><td>${e?`<img src="${spriteURL(e.sp)}" alt="" class="tiny"> ${SP[e.sp].name}`:'—'}</td><td>${e?esc(e.result):''}</td></tr>`; }).join('');
     h=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Zona</th><th>Encuentro</th><th>Resultado</th></tr></thead><tbody>${rows}</tbody></table></div>
       <h3>Diario</h3><ul class="log">${S.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;
   } else if(TAB==='dex'){
     const nC=Object.keys(S.caught).length, nS=Object.keys(S.seen).length;
-    h=`<p class="small muted">Vistos ${nS}/34 · Capturados ${nC}/34</p><div class="dex">${SPECIES.map(s=>{ const seen=S.seen[s.id];
+    h=`<p class="small muted">Vistos ${nS}/${SPECIES.length} · Capturados ${nC}/${SPECIES.length}</p><div class="dex">${SPECIES.map(s=>{ const seen=S.seen[s.id];
       return `<button class="dex-cell ${seen?'':'unseen'}" data-id="${s.id}" ${seen?'':'disabled'}><img src="${spriteURL(s.id)}" alt=""><small>#${String(s.id).padStart(2,'0')} ${seen?s.name:'???'}</small>${S.caught[s.id]?'<i class="caught-dot" title="Capturado"></i>':''}</button>`; }).join('')}</div>`;
   }
   el.innerHTML=h;
@@ -384,6 +390,16 @@ async function legendEncounter(z){
   if(res==='lose'){ if(!S.over){ save(); renderMap(); } return; }
   const txt={caught:'Capturado',run:'Escapaste',win:'Lo derrotaste'}[res];
   S.encounters[z.id]={sp:foe.sp, result:txt}; logEvent(`${z.name}: ${SP[foe.sp].name} — ${txt}.`);
+  save(); renderMap();
+}
+async function llamadaEncounter(L){
+  await dialog(`<p>${esc(L.info)}</p><p>¡El tambor se da vuelta y te mira!</p>`,[['Acercarse','ok']]);
+  const foe=makeMon(L.sp,L.lvl);
+  const res=await runBattle({foes:[foe], wild:true, catchable:true, zone:{name:L.name}, legend:true});
+  if(res==='none') return;
+  if(res==='lose'){ if(!S.over){ save(); renderMap(); } return; }
+  const txt={caught:'Capturado',run:'Escapaste',win:'Lo derrotaste'}[res];
+  S.encounters[L.id]={sp:foe.sp, result:txt}; logEvent(`Las Llamadas, ${L.name}: ${SP[foe.sp].name} — ${txt}.`);
   save(); renderMap();
 }
 async function trainWild(z){

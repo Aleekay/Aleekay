@@ -1,6 +1,6 @@
 # Bichos Orientales: Randomlocke Uruguay
 
-Juego de captura y combate de criaturas por turnos, con reglas **Randomlocke** y ambientado en Uruguay. Todo es original: 34 "bichos" inspirados en la fauna, la cultura y el folclore uruguayo, con sprites en pixel art generados por código.
+Juego de captura y combate de criaturas por turnos, con reglas **Randomlocke** y ambientado en Uruguay. Todo es original: 37 "bichos" inspirados en la fauna, la cultura y el folclore uruguayo, con sprites en pixel art generados por código.
 
 ## Cómo jugar
 
@@ -28,14 +28,17 @@ Recorrés Uruguay desde Montevideo: Canelones, Punta del Este, Cabo Polonio, Tre
 | Paysandú | Herpetólogo Yaco | Veneno | Meseta |
 | Colonia | Guía Suspiro | Fantasma | Suspiro |
 
-## Legendarios
+## Legendarios: los tambores del candombe
 
-| Bicho | Tipo | Dónde |
-|---|---|---|
-| Solmayo (Sol de Mayo) | Fuego/Volador | Cerro Catedral |
-| Luzmala (la luz mala) | Fantasma/Fuego | Quebrada de los Cuervos |
-| Ombuzar (el ombú) | Planta/Tierra | Valle Edén |
-| Pamperón (el viento pampero) | Volador/Eléctrico | Grutas del Palacio |
+Aparecen en Montevideo, en **Las Llamadas**. Se desbloquean a medida que ganás medallas.
+
+| Bicho | Tipo | Dónde | Requisito |
+|---|---|---|---|
+| Chico | Eléctrico/Volador | Barrio Sur · Isla de Flores | 3 medallas |
+| Repique | Fuego/Normal | Palermo · Calle Ansina | 5 medallas |
+| Piano | Tierra/Fantasma | Cordón · Medio Mundo | 7 medallas |
+
+Solmayo, Ombuzar, Luzmala y Pamperón ahora son bichos raros: aparecen una sola vez en Cerro Catedral, Valle Edén, la Quebrada de los Cuervos y las Grutas del Palacio.
 
 ## Bichos
 
