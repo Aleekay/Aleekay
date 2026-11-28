@@ -6,6 +6,14 @@ Juego de captura y combate de criaturas por turnos, con reglas **Randomlocke** y
 
 Abrí `index.html` en el navegador. No necesita instalación ni servidor. La partida se guarda sola en el navegador.
 
+Caminás con tu personaje por un mundo de casillas, como en los juegos clásicos del género:
+
+- **Computadora:** flechas o WASD para caminar, Z o Enter para hablar y revisar, X o Esc para abrir el menú.
+- **Celular:** cruceta en pantalla, botón **A** para hablar y **☰** para el menú.
+- En la **hierba alta** aparecen bichos salvajes. Los **entrenadores** te desafían si pasás por delante.
+- Entrás a la **policlínica**, el **almacén** y los **gimnasios** caminando hacia la puerta.
+- Para seguir viaje, salí por el **norte** de cada ciudad o ruta. Por el **sur** volvés.
+
 ## Reglas Randomlocke
 
 - **Todo aleatorio según la semilla:** tu inicial, los bichos de cada zona y los equipos de entrenadores, líderes y Liga.
@@ -50,4 +58,5 @@ Objetos: Pelota Celeste, Pelota Garra, Pelota Maracaná, Bizcocho, Torta Frita y
 
 - `js/data.js`: especies, tipos, movimientos, zonas del mapa y objetos.
 - `js/sprites.js`: dibuja cada bicho en pixel art de 32×32.
-- `js/game.js`: mapa, combate, capturas, reglas y guardado.
+- `js/game.js`: combate, capturas, reglas, menús y guardado.
+- `js/overworld.js`: el mundo para explorar: mapas, personaje, entrenadores, edificios y controles.

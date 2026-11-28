@@ -225,6 +225,36 @@ legend{font-family:var(--f-display);padding:0 6px}
 .bbtn.fight{--c:var(--danger)}
 .bbtn small{display:block;font:400 .72rem var(--f-body);color:var(--muted)}
 .bbtn.back{--c:#556}
+
+/* Mundo para explorar */
+.ow{max-width:780px;margin:0 auto;display:grid;gap:10px}
+.ow-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--f-display)}
+#ow-zone b{font-size:1.2rem;color:var(--sol)}
+#ow-zone small{color:var(--muted);margin-left:6px}
+#ow-zone .enc{color:var(--hp-good)} #ow-zone .enc.used{color:var(--muted)}
+.ow-stage{position:relative;border:3px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 4px 0 #0008;background:#1d3a24}
+#ow-canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+#ow-canvas.flash{animation:owflash .45s steps(3)}
+@keyframes owflash{50%{filter:brightness(3) contrast(.3)}}
+#ow-popup{position:absolute;left:10px;top:10px;background:#f6f1e1;color:#1a1a24;border:3px solid #2a2a38;border-radius:4px;padding:4px 12px;font:700 1rem var(--f-display);opacity:0;pointer-events:none}
+#ow-popup.show{animation:owpop 2.4s ease forwards}
+@keyframes owpop{0%{opacity:0;transform:translateY(-8px)}12%,75%{opacity:1;transform:none}100%{opacity:0}}
+.ow-pad{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;user-select:none;-webkit-user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:2px}
+.dp{background:var(--panel-2);border:2px solid var(--line);border-radius:8px;font-size:1.3rem;cursor:pointer;touch-action:none}
+.dp:active{background:var(--line)}
+.dp.up{grid-area:1/2} .dp.left{grid-area:2/1} .dp.right{grid-area:2/3} .dp.down{grid-area:3/2}
+.abtns{display:flex;gap:14px;align-items:center}
+.ab{width:70px;height:70px;border-radius:50%;background:var(--sol);color:#2a1a00;border:0;border-bottom:4px solid var(--sol-deep);font:700 1.6rem var(--f-display);cursor:pointer;touch-action:manipulation}
+.ab.menu{width:54px;height:54px;background:var(--celeste);border-bottom-color:#3f77ad;font-size:1.3rem;color:#0b1626}
+@media (hover:hover) and (pointer:fine){.ow-pad{display:none}}
+@media (pointer:coarse){#ow-menu-btn,.ow-help{display:none}}
+#ow-menu{position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));max-height:calc(100% - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#ow-menu[hidden]{display:none}
+.ow-menu-head{display:flex;justify-content:space-between;align-items:center}
+#ow-menu #tabbody{max-height:none}
+.mini-map{background:linear-gradient(#11314f,#0d2640);border-radius:6px;padding:4px}
+.mini-map .map .node{pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -252,3 +282,4 @@ legend{font-family:var(--f-display);padding:0 6px}
 <script src="js/data.js"></script>
 <script src="js/sprites.js"></script>
 <script src="js/game.js"></script>
+<script src="js/overworld.js"></script>
